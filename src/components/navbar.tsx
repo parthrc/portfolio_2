@@ -26,9 +26,6 @@ export default function Navbar() {
         <Link className={navLinksStyle} href="/work">
           work
         </Link>
-        <Link className={navLinksStyle} href="/blog">
-          blog
-        </Link>
         <Link className={navLinksStyle} href="/contact">
           contact
         </Link>

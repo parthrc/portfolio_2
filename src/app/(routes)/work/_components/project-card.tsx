@@ -1,54 +1,68 @@
 import { Button } from "@/components/ui/button";
+import { Project } from "@/src/types";
 import { SquareArrowOutUpRight } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
-interface ProjectCardProps {
-  title?: string;
-  demoUrl: string;
-  imageUrl: string;
-  slug: string;
-}
-
-export default function ProjectCard({
-  title,
-  demoUrl,
-  imageUrl,
-  slug,
-}: ProjectCardProps) {
-  const blogUrl = `/work/${slug}`;
+export default function ProjectCard({ project }: { project: Project }) {
+  const pageUrl = `/work/${project.slug}`;
 
   return (
-    <div className="flex flex-col items-center justify-center w-full relative gap-y-2 py-4 px-3 bg-white dark:bg-black border border-neutral-800 dark:border-neutral-700">
-      <Link href={blogUrl} className="border overflow-hidden">
-        <Image
-          src={imageUrl}
-          alt={title ?? "project"}
-          height={500}
-          width={500}
-          className="object-cover hover:scale-105 transition-transform duration-300 cursor-pointer"
-        />
-      </Link>
-
+    <div className="flex flex-col w-full gap-y-2 py-4 px-3 bg-white dark:bg-black border border-neutral-800 dark:border-neutral-700">
       <Link
-        href={blogUrl}
-        className="sm:text-lg lg:text-xl font-semibold my-2 2xl:pl-12 w-full hover:underline underline-offset-2"
+        href={pageUrl}
+        aria-label={project.title}
+        className="relative block aspect-video w-full border overflow-hidden"
       >
-        {title}
+        {project.imageUrl ? (
+          <Image
+            src={project.imageUrl}
+            alt={`${project.title} in use`}
+            fill
+            unoptimized
+            className="object-cover object-top hover:scale-105 transition-transform duration-300"
+          />
+        ) : (
+          <span className="flex h-full flex-col items-center justify-center gap-y-3 bg-neutral-100 dark:bg-neutral-900 p-6 text-center hover:scale-105 transition-transform duration-300">
+            <span className="text-2xl lg:text-3xl font-bold uppercase">
+              {project.title.split(":")[0]}
+            </span>
+            <span className="text-sm font-light">
+              {project.stack.slice(0, 3).join(" / ")}
+            </span>
+          </span>
+        )}
       </Link>
 
-      <div className="flex gap-x-2 items-start w-full my-2 2xl:pl-12">
-        {demoUrl && demoUrl !== "#" && (
-          <Link href={demoUrl} rel="noopener noreferrer" target="_blank">
-            <Button variant="outline" className="flex gap-x-2 items-center">
-              Visit <SquareArrowOutUpRight className="h-4 w-4" />
-            </Button>
-          </Link>
-        )}
+      <p className="mt-2 text-xs uppercase text-muted-foreground">
+        {project.kind}
+      </p>
+      <Link
+        href={pageUrl}
+        className="sm:text-lg lg:text-xl font-semibold hover:underline underline-offset-2"
+      >
+        {project.title}
+      </Link>
+      <p className="font-light">{project.description}</p>
 
-        <Link href={blogUrl}>
-          <Button variant="outline">Read more</Button>
-        </Link>
+      <div className="flex gap-x-2 items-start mt-auto pt-3 pb-2">
+        <Button asChild variant="outline">
+          <Link href={pageUrl}>Read more</Link>
+        </Button>
+        {project.siteUrl && (
+          <Button asChild variant="outline">
+            <a href={project.siteUrl} rel="noopener noreferrer" target="_blank">
+              {project.siteLabel} <SquareArrowOutUpRight className="h-4 w-4" />
+            </a>
+          </Button>
+        )}
+        {project.githubUrl && (
+          <Button asChild variant="outline">
+            <a href={project.githubUrl} rel="noopener noreferrer" target="_blank">
+              Code
+            </a>
+          </Button>
+        )}
       </div>
     </div>
   );

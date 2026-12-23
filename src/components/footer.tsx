@@ -1,8 +1,6 @@
-import { Github, Twitter, TwitterIcon, XIcon, YoutubeIcon } from "lucide-react";
 import Link from "next/link";
+import SocialLinks from "./social-links";
 
-const socialIconStyle =
-  "p-1 h-8 w-8 bg-black dark:bg-white dark:text-black rounded-full hover:rotate-6 hover:scale-125  text-white";
 const navLinksStyle =
   "uppercase px-2 py-1 hover:underline hover:underline-offset-2";
 
@@ -18,38 +16,12 @@ export default function Footer() {
           <Link className={navLinksStyle} href="/work">
             work
           </Link>
-          <Link className={navLinksStyle} href="/blog">
-            blog
-          </Link>
           <Link className={navLinksStyle} href="/contact">
             contact
           </Link>
         </div>
       </div>
-      {/* Socials */}
-      <div className="w-fit justify-end items-center  flex gap-x-3">
-        <Link
-          href="https://twitter.com/parthrc00"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <Twitter role="button" className={socialIconStyle} />
-        </Link>
-        <Link
-          href="https://github.com/parthrc"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <Github role="button" className={socialIconStyle} />
-        </Link>
-        <Link
-          href="https://www.youtube.com/@Parthrc"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <YoutubeIcon role="button" className={socialIconStyle} />
-        </Link>
-      </div>
+      <SocialLinks />
     </div>
   );
 }

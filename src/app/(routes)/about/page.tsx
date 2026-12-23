@@ -1,60 +1,68 @@
 import PageTitle from "@/src/components/page-title";
+import { site } from "@/src/data/site";
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Parth Chawande is a full-stack developer from Mumbai with 4+ years of professional experience.",
+};
+
+const linkStyle =
+  "underline decoration-black dark:decoration-white decoration-[1px] underline-offset-2";
 
 export default function AboutPage() {
   return (
     <div className="flex min-h-screen   w-full items-center  flex-col border">
       <PageTitle title="about me" />
-      <div className=" px-8 sm:px-[5rem] py-8 max-w-screen-sm sm:text-lg lg:text-xl font-light ">
+      <div className="flex flex-col gap-y-6 px-8 sm:px-[5rem] py-8 max-w-screen-md sm:text-lg lg:text-xl font-light ">
         <p>
-          Hey! I&apos;m Parth Chawande from Mumbai, India. I got my first
-          computer in 6th grade for playing GTA Vice City and have been hooked
-          to computers ever since.
-          <br />
-          <br />
-          I decided I wanted to make games and in that quest I started to learn
-          coding. I started with HTML & CSS like most people and was instantly
-          in love.
-          <br />
-          <br />
-          Seeing few lines of code transform into a website was very satisfying
-          and empowering. I completed my Bachelor of Science in Information
-          Technology & have been freelancing since, I also currently have 2+
-          years of experience working as a remote Fullstack Developer.
-          <br />
-          <br />
-          Currently my tech stack includes MERN and also Python. I also love
-          TailwindCSS. I aspire to build robust applications capable of
-          providing great value to millions of users.
-          <br />
-          <br />
-          Over the years I have built a wide range of projects which you can see{" "}
-          <Link
-            href="/work"
-            className="underline decoration-black dark:decoration-white decoration-[1px] underline-offset-2"
-          >
-            here.
+          I&apos;m a full-stack developer from Mumbai with 4+ years of
+          professional experience.
+        </p>
+        <p>
+          At Jaarvis Technologies, I led a three-person team that built a
+          training content platform and took it to market in 12 months. I spoke
+          with the client every day, planned the work, reviewed code and built
+          features myself. I also built an AI platform that replaced manual
+          paperwork for lawyers.
+        </p>
+        <p>
+          Before that, I spent over two years at Smart Software Services, where
+          I took client projects from start to finish and maintained the servers
+          they ran on.
+        </p>
+        <p>
+          I work mostly with React, Next.js, Node.js, Python and Django. I enjoy
+          projects where I can talk to the people using the software and see it
+          make their work easier. You can see some of them{" "}
+          <Link href="/work" className={linkStyle}>
+            on my work page
           </Link>
-          <br />
-          <br />I also write about stuff I find interesting{" "}
-          <Link
-            href="/blog"
-            className="underline decoration-black dark:decoration-white decoration-[1px] underline-offset-2"
+          .
+        </p>
+        <p>
+          I got my first computer in 6th grade to play GTA Vice City, tried to
+          learn how to make games, and never stopped coding. Outside work, I
+          like rap music, cricket and video games.
+        </p>
+        <p>
+          I&apos;m looking for a full-stack, frontend or AI engineering role,
+          remote or in Mumbai. You can{" "}
+          <a
+            href={site.resume}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={linkStyle}
           >
-            here.
+            view my resume
+          </a>{" "}
+          or{" "}
+          <Link href="/contact" className={linkStyle}>
+            get in touch
           </Link>
-          <br />
-          <br />
-          I&apos;m a fan of rap music, playing cricket, and video games.
-          <br />
-          <br />
-          You can contact me{" "}
-          <Link
-            href="/contact"
-            className="underline decoration-black dark:decoration-white decoration-[1px] underline-offset-2"
-          >
-            here.
-          </Link>
+          .
         </p>
       </div>
     </div>

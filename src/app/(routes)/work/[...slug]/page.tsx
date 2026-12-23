@@ -1,5 +1,8 @@
+import { Button } from "@/components/ui/button";
 import { getProjectFromParams } from "@/src/lib/getProject";
 import { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 
 interface WorkPageProps {
@@ -25,52 +28,82 @@ export async function generateMetadata({
       description: project.description,
       type: "article",
       url: `/work/${project.slug}`,
+      images: "/opengraph-image",
     },
   };
 }
 
 export default async function WorkPage({ params }: WorkPageProps) {
   const resolvedParams = await params;
-
   const project = await getProjectFromParams(resolvedParams);
-
-  console.log("params:", resolvedParams);
 
   if (!project || !project.isPublished) {
     notFound();
   }
 
   return (
-    <div className="border py-8 min-h-screen max-w-screen-lg flex flex-col mx-auto prose dark:prose-invert px-12 sm:px-10">
-      <h1 className="mb-2">{project.title}</h1>
+    <article className="border-x py-10 min-h-screen max-w-screen-md flex flex-col mx-auto px-6 sm:px-10">
+      <Link href="/work" className="text-sm hover:underline underline-offset-2">
+        ← All work
+      </Link>
 
-      {project.description && (
-        <p className="text-muted-foreground">{project.description}</p>
+      <p className="mt-8 text-xs uppercase text-muted-foreground">
+        {project.kind}
+      </p>
+      <h1 className="mt-2 text-3xl sm:text-5xl font-bold">{project.title}</h1>
+      <p className="mt-4 sm:text-xl font-light">{project.description}</p>
+
+      {(project.siteUrl || project.githubUrl) && (
+        <div className="flex gap-x-3 mt-6">
+          {project.siteUrl && (
+            <Button asChild>
+              <a href={project.siteUrl} target="_blank" rel="noopener noreferrer">
+                {project.siteLabel}
+              </a>
+            </Button>
+          )}
+          {project.githubUrl && (
+            <Button asChild variant="outline">
+              <a
+                href={project.githubUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                View code
+              </a>
+            </Button>
+          )}
+        </div>
       )}
 
-      <div className="flex gap-x-4 mt-6">
-        {project.demoUrl && project.demoUrl !== "#" && (
-          <a
-            href={project.demoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 border rounded-md hover:bg-muted"
-          >
-            Visit Demo
-          </a>
-        )}
+      {project.imageUrl && (
+        <Image
+          src={project.imageUrl}
+          alt={`${project.title} in use`}
+          width={960}
+          height={500}
+          unoptimized
+          className="mt-8 w-full h-auto border"
+        />
+      )}
 
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-4 py-2 border rounded-md hover:bg-muted"
-          >
-            Github
-          </a>
-        )}
-      </div>
-    </div>
+      {project.sections.map((section) => (
+        <section key={section.heading} className="mt-8">
+          <h2 className="text-xl font-semibold">{section.heading}</h2>
+          <p className="mt-2 sm:text-lg font-light">{section.body}</p>
+        </section>
+      ))}
+
+      <section className="mt-8">
+        <h2 className="text-xl font-semibold">Built with</h2>
+        <ul className="mt-3 flex flex-wrap gap-2">
+          {project.stack.map((item) => (
+            <li key={item} className="border px-3 py-1 text-sm">
+              {item}
+            </li>
+          ))}
+        </ul>
+      </section>
+    </article>
   );
 }

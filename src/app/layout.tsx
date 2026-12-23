@@ -12,12 +12,21 @@ import dotenv from "dotenv";
 import Navbar from "../components/navbar";
 import Footer from "../components/footer";
 import { cn } from "@/lib/utils";
+import { site } from "@/src/data/site";
 import { ThemeProvider } from "../components/providers/theme-provider";
 dotenv.config();
 
 export const metadata: Metadata = {
-  title: "Parth Chawande",
-  description: "Parth Chawande's portfolio",
+  metadataBase: new URL(site.url),
+  title: { default: site.title, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: {
+    title: site.title,
+    description: site.description,
+    siteName: site.name,
+    type: "website",
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 const galada = Galada({

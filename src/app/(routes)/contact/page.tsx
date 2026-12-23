@@ -1,44 +1,30 @@
 import PageTitle from "@/src/components/page-title";
-import { Github, Twitter, YoutubeIcon } from "lucide-react";
-import Link from "next/link";
-import ContactForm from "./_components/contact-form";
+import SocialLinks from "@/src/components/social-links";
+import { site } from "@/src/data/site";
+import type { Metadata } from "next";
 
-const socialIconStyle =
-  "p-1 h-8 w-8 bg-black dark:bg-white dark:text-black rounded-full hover:rotate-6 hover:scale-125  text-white";
+export const metadata: Metadata = {
+  title: "Contact",
+  description:
+    "Get in touch with Parth Chawande about full-stack, frontend or AI engineering roles.",
+};
 
 export default function ContactPage() {
   return (
     <div className="flex min-h-screen    w-full items-center  flex-col border">
       <PageTitle title="Contact" />
-      <div className="border mt-10 px-2 py-1">
-        <span>parthrc00[@]gmail.com</span>
-      </div>
-      <div className="border mt-10 p-5 w-[20rem]">
-        <ContactForm />
-      </div>
-      {/* Socials */}
-      <div className="w-fit justify-end items-center  flex gap-x-3 my-10">
-        <Link
-          href="https://twitter.com/parthrc00"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <Twitter role="button" className={socialIconStyle} />
-        </Link>
-        <Link
-          href="https://github.com/parthrc"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <Github role="button" className={socialIconStyle} />
-        </Link>
-        <Link
-          href="https://www.youtube.com/@Parthrc"
-          rel="noopener noreferrer"
-          target="_blank"
-        >
-          <YoutubeIcon role="button" className={socialIconStyle} />
-        </Link>
+      <p className="mt-10 px-6 max-w-screen-sm text-center sm:text-lg lg:text-xl font-light">
+        I&apos;m open to full-stack, frontend and AI engineering roles, remote or
+        in Mumbai. Email is the best way to reach me.
+      </p>
+      <a
+        href={`mailto:${site.email}`}
+        className="border mt-8 px-4 py-2 sm:text-lg hover:underline underline-offset-2"
+      >
+        {site.email}
+      </a>
+      <div className="my-10">
+        <SocialLinks />
       </div>
     </div>
   );
